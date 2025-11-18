@@ -1,0 +1,28 @@
+includes:
+    - vendor/phpstan/phpstan/conf/bleedingEdge.neon
+
+parameters:
+    level: 5
+    paths:
+        - src
+    excludePaths:
+        - vendor
+        - node_modules
+        - storage
+        - tests
+
+    # Laravel specific settings
+    checkMissingIterableValueType: false
+    checkGenericClassInNonGenericObjectType: false
+
+    # Ignore some errors for Laravel-specific patterns
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::#'
+        - '#Call to an undefined method Illuminate\\Database\\Query\\Builder::#'
+        - '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::#'
+        - '#Call to an undefined static method Illuminate\\Support\\Facades\\#'
+        - '#Unsafe usage of new static#'
+
+    # Memory limit
+    parallel:
+        maximumNumberOfProcesses: 4

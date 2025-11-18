@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<ruleset name="SierraTecnologia Audit Coding Standard">
+    <description>PSR-12 coding standard for SierraTecnologia Audit package</description>
+
+    <!-- What to scan -->
+    <file>src</file>
+    <file>tests</file>
+
+    <!-- Ignore vendor directory -->
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/storage/*</exclude-pattern>
+
+    <!-- Show progress and sniff codes -->
+    <arg value="ps"/>
+
+    <!-- Colors in output -->
+    <arg name="colors"/>
+
+    <!-- Show progress -->
+    <arg value="p"/>
+
+    <!-- Use PSR-12 as base standard -->
+    <rule ref="PSR12">
+        <!-- Exclude some rules for flexibility -->
+        <exclude name="PSR12.Files.FileHeader.IncorrectOrder"/>
+    </rule>
+
+    <!-- Additional rules -->
+    <rule ref="Generic.Arrays.DisallowLongArraySyntax"/>
+    <rule ref="Generic.Files.LineLength">
+        <properties>
+            <property name="lineLimit" value="120"/>
+            <property name="absoluteLineLimit" value="150"/>
+        </properties>
+    </rule>
+
+    <!-- PHP version requirement -->
+    <config name="testVersion" value="7.2-"/>
+</ruleset>
